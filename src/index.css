@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap');
+
+/* CSS color variables mapped to Tailwind theme colors */
+:root {
+  --color-background: #0D0D0D;
+  --color-foreground: #F2F2F2;
+  --color-card: #121212;
+  --color-card-foreground: #F2F2F2;
+  --color-popover: #121212;
+
+  --color-primary: #2E5BFF;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #2E5BFF;
+
+  --color-secondary: #1A1A1A;
+  --color-border: #262626;
+
+  /* scrollbar specific (kept close to original look) */
+  --color-scrollbar-track: #1e1e2a;
+  --color-scrollbar-thumb: #3b82f6;
+  --color-scrollbar-thumb-hover: #2563eb;
+
+  --color-outline: #2563eb;
+
+  /* RGB for primary to use in shadows */
+  --color-primary-rgb: 46,91,255;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Outline style for middle name */
+.outline-name {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-outline); /* blue outline */
+  display: inline-block;
+}
+
+/* Slight shadow for large blue name line if needed */
+.big-name-blue {
+  color: var(--color-primary);
+  text-shadow: 0 6px 20px rgba(var(--color-primary-rgb), 0.15);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+/* Global heading sizing and weight to match the requested style */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Scaled sizes for headings (use !important to override Tailwind utility classes) */
+h1 {
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem) !important;
+}
+h2 {
+  font-size: clamp(2rem, 5.2vw, 3.75rem) !important;
+}
+h3 {
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem) !important;
+}
+
+/* Smaller headings keep increased weight */
+h4 { font-size: 1.125rem !important; }
+h5 { font-size: 1rem !important; }
+h6 { font-size: 0.875rem !important; }
